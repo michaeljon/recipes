@@ -250,5 +250,5 @@ the build.
 | Switch               | Currently | What it controls                                                                                                        |
 | -------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `\MakeCookbooktrue`  | on        | Use the free fonts in `fonts/` (EB Garamond, Lato). Off means Adobe Garamond Pro and Myriad Pro.                        |
-| `\CookbookDrafttrue` | on        | Draft layout: the 8 x 10 inch page centered on letter paper with crop marks. Off gives a true 8 x 10 page for printing. |
+| `\CookbookDraftfalse`| off       | On gives the draft layout: the 8 x 10 inch page centered on letter paper with crop marks. Off is a true 8 x 10 page.    |
 | `\HyperReftrue`      | on        | Links and PDF bookmarks. With it off, `\RecipeRef` falls back to "the recipe on page N".                                |
