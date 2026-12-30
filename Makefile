@@ -25,7 +25,7 @@ watch:
 # chapter .aux files and the imakeidx / synctex leftovers.
 clean:
 	$(LATEXMK) -c $(DOC).tex
-	rm -f *.aux chapters/*.aux $(DOC).idx $(DOC).ind $(DOC).ilg $(DOC).synctex.gz
+	rm -f *.aux chapters/*.aux chapters/*/*.aux $(DOC).idx $(DOC).ind $(DOC).ilg $(DOC).synctex.gz
 
 distclean: clean
 	$(LATEXMK) -C $(DOC).tex
