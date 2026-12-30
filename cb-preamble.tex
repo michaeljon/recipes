@@ -53,6 +53,7 @@
 %************ SECTION 2B - ESTABLISH ALL FONTS TO BE USED **********************************
 \ifMakeCookbook
     \setmainfont{ebgaramond}[   			% EB Garamond
+        Path=fonts/,                            % vendored in the repo
         Extension=.ttf,
         UprightFont=*-regular,                  % this face includes small caps
         ItalicFont=*-italic,
@@ -77,6 +78,7 @@
 
 \ifMakeCookbook
     \setsansfont{lato}[     			% Lato
+        Path=fonts/,                            % vendored in the repo
         Extension=.ttf,
         UprightFont=*-regular,       		% \mdseries
         ItalicFont=*-italic,
@@ -104,6 +106,7 @@
 \fi
 
 \newfontfamily\MyScriptFont{Italianno}[	% Italianno script font
+    Path=fonts/,                            % vendored in the repo
     Extension=.ttf,
     UprightFont=*-Regular,                  % This is the only face for this font
     Ligatures=TeX]                          % Otherwise, don't get -- converted to en dash, etc. Q 53413

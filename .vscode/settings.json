@@ -1,3 +1,5 @@
 {
-  "latex-workshop.latex.build.forceRecipeUsage": false
+  "latex-workshop.latex.build.enableMagicComments": false,
+  "latex-workshop.latex.autoBuild.run": "never",
+  "latex-workshop.latex.autoClean.run": "never"
 }
