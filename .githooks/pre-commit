@@ -1,0 +1,46 @@
+#!/bin/sh
+#
+# Rebuild the cookbook when a commit touches its content, and put the fresh PDF in the
+# same commit, so dist/miller-cooks.pdf never trails the sources.
+#
+# Enable once per clone with `make hooks`. Skip for a single commit with `git commit --no-verify`.
+#
+# The build reads the working tree, not the index: unstaged edits to the sources end up
+# in the PDF too.
+
+DISTPDF=dist/miller-cooks.pdf
+
+# Only content changes need a build: TeX sources, the index / lettrine styles, photos, fonts.
+if git diff --cached --name-only --diff-filter=ACMRD |
+    grep -qE '(\.(tex|ist|cfl)$|^img/|^fonts/)'
+then
+    :
+else
+    exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+echo "pre-commit: content changed, building $DISTPDF"
+
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+
+if make > "$log" 2>&1
+then
+    :
+else
+    echo "pre-commit: build failed, commit aborted. Last lines of the build output:" >&2
+    tail -n 30 "$log" >&2
+    echo "pre-commit: run 'make' to see it all, or commit with --no-verify to skip the build." >&2
+    exit 1
+fi
+
+git add "$DISTPDF" || exit 1
+
+if git diff --cached --quiet -- "$DISTPDF"
+then
+    echo "pre-commit: $DISTPDF already current"
+else
+    echo "pre-commit: $DISTPDF updated and added to this commit"
+fi

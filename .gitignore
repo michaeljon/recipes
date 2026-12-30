@@ -1,3 +1,6 @@
+## the working copy of the pdf; the published one lives in dist/
+/miller-cooks.pdf
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
