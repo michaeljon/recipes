@@ -17,6 +17,9 @@ DISTPDF  := $(DIST)/$(PDF)
 LATEXMK  := latexmk
 LMKFLAGS := -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1
 
+# A broken cross-reference is only a warning to LaTeX, so build checks the log itself, every
+# time (latexmk's own -Werror only fires on the run that compiles, not on a later no-op run).
+#
 # latexmk does its own dependency tracking (.fdb_latexmk), so the build is phony and make
 # always defers to it; a no-op build costs a fraction of a second and leaves the PDF alone,
 # which in turn leaves dist/ alone.
@@ -27,6 +30,13 @@ all: build
 
 build:
 	$(LATEXMK) $(LMKFLAGS) $(DOC).tex
+	@if grep -qE 'LaTeX Warning: There were (undefined references|multiply-defined labels)' $(DOC).log; then \
+		echo; \
+		echo "error: the book has broken cross-references (they print as ?? in the PDF):"; \
+		grep -A1 -E "LaTeX Warning: (Reference|Label) \`" $(DOC).log | grep -v '^--$$' | sed 's/^/  /'; \
+		echo "error: not publishing to $(DIST)/"; \
+		exit 1; \
+	fi
 
 $(DISTPDF): $(PDF)
 	mkdir -p $(DIST)

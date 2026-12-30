@@ -30,6 +30,9 @@ else to install.
 | `make distclean` | removes the intermediate files and the working PDF, leaves `dist/`    |
 | `make hooks`     | turns on the pre-commit hook (once per clone)                         |
 
+A broken cross-reference (a `\RecipeRef` or `\RecipePageNo` whose label doesn't exist) fails the build and names the
+label, so a `??` never makes it into `dist/`.
+
 The build happens in place, so a working `miller-cooks.pdf` shows up next to the sources (it's ignored by git). The
 copy in `dist/` is the one that gets committed, so commit it along with whatever recipe change produced it.
 
@@ -44,6 +47,7 @@ VS Code LaTeX Workshop auto-build is turned off for this workspace so it doesn't
 
 ```
 miller-cooks.tex        the root document: front matter, one \include per chapter, index
+latexmkrc               latexmk settings (keeps its makeindex run in step with the preamble's)
 cb-preamble.tex         packages, fonts, page geometry, and all the recipe macros
 cb-frontmatter.tex      title page and friends
 cb-idxstyle.ist         makeindex style for the recipe index

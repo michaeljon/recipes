@@ -500,6 +500,32 @@
     {\begingroup\ifx\relax#3\relax\else\FontSteps{}\RecipeSteps{#3}\fi\endgroup}%
 }
 
+% For a recipe with no real steps: the ingredient list set in two columns, then a break, then
+% ordinary full-width paragraphs (no numbering). It builds its own columns, so use it on its own,
+% NOT inside the IngredientsAndSteps environment:
+%   \ListIngredientsAndText[optional heading]{ingredients, one per paragraph}{text}
+\makeatletter
+\NewDocumentCommand \ListIngredientsAndText {o +m +m}
+{
+    \ifnum\col@number>1
+        \PackageError{cookbook}{\string\ListIngredientsAndText\space used inside IngredientsAndSteps}%
+            {It makes its own two columns. Remove the surrounding IngredientsAndSteps environment.}%
+    \fi
+    \IfValueT {#1}{\IngredientsHeading{#1}[3]}%
+    \ifx\relax#2\relax\else
+        \begin{multicols}{2}%
+            \FontIngredients{}\IngredientsList{#2}%
+        \end{multicols}%
+    \fi
+    {\begingroup\ifx\relax#3\relax\else\FontSteps{}\RecipeText{#3}\fi\endgroup}%
+}
+\makeatother
+
+\NewDocumentCommand \RecipeText {+m}{%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 2pt minus 1pt}%
+    \par #1\par
+}
+
 \NewDocumentCommand \IngredientsList { >{\SplitList{\par}} +m}{%
     \setlength{\parskip}{2pt}\raggedright%
     \ProcessList{#1}{\ProcessIngList}
@@ -733,8 +759,21 @@
     \NewDocumentCommand \RecipeBookmark{m}{}%
 \fi
 
-\NewDocumentCommand \RecipeLabel{m}{\phantomsection\label{recipe:#1}}
+% \RecipeLabel is what XRefLabel=<label> calls. A recipe title is not a sectioning command, so
+% left alone the label would carry the chapter's number and title; hand it the recipe's name
+% so \RecipeRef can print it.
+\makeatletter
+\NewDocumentCommand \RecipeLabel{m}{\phantomsection\let\@currentlabelname\RecipeName\label{recipe:#1}}
+\makeatother
+% Refer to a recipe from somewhere else, using the label given to XRefLabel (no "recipe:" prefix):
+%   \RecipeRef{<label>}     the recipe's name, as a link
+%   \RecipePageNo{<label>}  the page it is on, as a link
 \NewDocumentCommand \RecipePageNo{m}{\pageref{recipe:#1}}
+\ifHyperRef
+    \NewDocumentCommand \RecipeRef{m}{\nameref{recipe:#1}}
+\else
+    \NewDocumentCommand \RecipeRef{m}{the recipe on page~\pageref{recipe:#1}}
+\fi
 
 \NewDocumentCommand \CookbookIndex{}
 {
